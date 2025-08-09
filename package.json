@@ -1,0 +1,24 @@
+{
+  "name": "voxel-sandbox-root",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run -w client dev",
+    "build": "npm run -w @voxel/world build && npm run -w @voxel/engine build && npm run -w client build && npm run -w dedicated-server build",
+    "server": "npm run -w dedicated-server start",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.5.0"
+  },
+  "dependencies": {
+    "simplex-noise": "^4.0.2"
+  }
+}

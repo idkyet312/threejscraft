@@ -1,0 +1,29 @@
+# Node/TypeScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Vite/ESBuild
+.vite/
+
+# Packages build outputs
+packages/**/dist/
+apps/**/dist/
+
+# Env/OS
+.DS_Store
+Thumbs.db
+*.local
+.env*
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+// keeps ts config for tests in this folder
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./.tsbuild"
+  },
+  "include": [
+    "./**/*.ts"
+  ]
+}
