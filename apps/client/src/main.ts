@@ -1,21 +1,23 @@
-import { Engine, FirstPersonController } from '@voxel/engine';
+import { Engine } from '@voxel/engine';
 import { WorldGen, CHUNK_SIZE, CHUNK_HEIGHT, meshChunk, BlockId, ChunkStore, raycastVoxel } from '@voxel/world';
 import * as THREE from 'three';
+import PlayerController from './player';
 
 const root = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
 root.appendChild(canvas);
 
 const engine = new Engine(canvas);
-const fpc = new FirstPersonController(engine);
 
 const gen = new WorldGen();
 const store = new ChunkStore(gen);
+// Replace free-fly controller with physics-based player
+const player = new PlayerController(engine as any, store);
 
 // Spawn on ground near origin
 const spawnX = 8, spawnZ = 8;
 const spawnY = Math.min(CHUNK_HEIGHT - 1, gen.getHeight(spawnX, spawnZ) + 2);
-engine.camera.position.set(spawnX + 0.5, spawnY, spawnZ + 0.5);
+player.setPosition(spawnX + 0.5, spawnY, spawnZ + 0.5);
 
 // Streaming + meshing
 const sceneChunks = new Map<string, THREE.Mesh>();
@@ -122,7 +124,7 @@ window.addEventListener('keydown', async (e) => {
 });
 
 function frame() {
-  fpc.update();
+  player.update();
   updateStreaming();
   // Keep helpers in sync
   if (showNormals) {
